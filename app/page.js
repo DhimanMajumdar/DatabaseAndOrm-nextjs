@@ -1,9 +1,12 @@
-import { createPost, seedDB } from "@/actions";
+import { createPost, getPosts, seedDB } from "@/actions";
+import { PostsList } from "@/components/PostsList";
 import { prisma } from "@/lib/db";
 import Image from "next/image";
 
 export default async function Home() {
   //await seedDB()
+  const posts=await getPosts()
+  console.log(posts)
   return (
     <div className="mx-auto max-w-xl p-6 space-y-6">
   <header className="space-y-2">
@@ -19,12 +22,12 @@ export default async function Home() {
         <form action={createPost}> 
 
           <input name="title" placeholder="Enter your title" />
-              <input name="description" placeholder="Enter your title" />
+              <input name="description" placeholder="Enter your description" />
               <button type="submit">Create Post</button>
         </form>
       </section>
 
-      
+      <PostsList posts={posts}/>
    </div>
   );
 }

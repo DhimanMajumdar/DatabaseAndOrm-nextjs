@@ -33,3 +33,9 @@ export const createPost = async (formData)=>{
         data:post
     }
 }
+
+export const getPosts=async()=>{
+    const posts=await prisma.post.findMany()
+
+    return posts
+}
